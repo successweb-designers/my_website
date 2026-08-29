@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Success Academy | Grade R–12</title>
+
+  <!-- INLINE CSS -->
+  <style>
+    :root {
+      --navy: #061c3d;
+      --blue: #155bd7;
+      --gold: #f2b83b;
+      --light-blue: #eaf3ff;
+      --cream: #fff9ec;
+      --white: #ffffff;
+      --text: #14233b;
+      --muted: #60708a;
+      --border: #dce6f2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* TOP BAR */
+
+    .topbar {
+      background: var(--navy);
+      color: #dce8ff;
+      font-size: 12px;
+    }
+
+    .topbar-content {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar a {
+      color: #ffda78;
+      font-weight: bold;
+    }
+
+    /* NAVIGATION */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .navbar {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    .logo {
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px 14px 14px 5px;
+      background: var(--blue);
+      color: white;
+      font-size: 23px;
+      box-shadow: 0 8px 20px rgba(21, 91, 215, 0.25);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-text strong {
+      color: var(--navy);
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+
+    .logo-text small {
+      margin-top: 6px;
+      color: var(--blue);
+      font-size: 9px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: #43536b;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: var(--blue);
+    }
+
+    .nav-button,
+    .button {
+      min-height: 48px;
+      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: 0.2s ease;
+    }
+
+    .nav-button {
+      min-height: 44px;
+      border-radius: 50px;
+      background: var(--navy);
+      color: white;
+    }
+
+    .button:hover,
+    .nav-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .mobile-menu {
+      display: none;
+      color: var(--navy);
+      font-size: 27px;
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        120deg,
+        #f2f8ff,
+        white 52%,
+        #fff8e8
+      );
+    }
+
+    .hero-grid {
+      min-height: 680px;
+      padding: 74px 0 82px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      align-items: center;
+      gap: 70px;
+    }
+
+    .eyebrow,
+    .section-label {
+      margin-bottom: 18px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2 {
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 5.2vw, 76px);
+    }
+
+    h2 {
+      font-size: clamp(38px, 4vw, 54px);
+    }
+
+    h1 span,
+    h2 span {
+      color: var(--blue);
+      font-style: italic;
+      font-weight: normal;
+    }
+
+    .hero-description {
+      max-width: 610px;
+      margin-top: 28px;
+      color: #566a84;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .button-gold {
+      background: var(--gold);
+      color: var(--navy);
+      box-shadow: 0 12px 28px rgba(194, 139, 22, 0.2);
+    }
+
+    .text-link {
+      padding-bottom: 4px;
+      border-bottom: 1px solid #aab8c9;
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .highlights {
+      margin-top: 36px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      color: #52637a;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .highlights span::before {
+      content: "✓";
+      margin-right: 7px;
+      color: var(--blue);
+    }
+
+    .hero-image {
+      position: relative;
+      min-height: 490px;
+      border-radius: 34% 12px 34% 12px;
+      background:
+        linear-gradient(
+          rgba(6, 28, 61, 0.08),
+          rgba(21, 91, 215, 0.04)
+        ),
+        url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85")
+        center/cover;
+      box-shadow: 0 30px 70px rgba(6, 28, 61, 0.22);
+    }
+
+    .floating-card {
+      position: absolute;
+      top: 46px;
+      left: -22px;
+      padding: 14px 18px;
+      border-radius: 15px;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 15px 40px rgba(6, 28, 61, 0.18);
+    }
+
+    .floating-card small {
+      display: block;
+      color: #78869a;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .floating-card strong {
+      display: block;
+      margin-top: 3px;
+      color: var(--navy);
+    }
+
+    /* GENERAL SECTIONS */
+
+    section {
+      padding: 100px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      align-items: end;
+      gap: 100px;
+    }
+
+    .about-description {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .values {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .value {
+      padding: 25px 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-right: 1px solid var(--border);
+    }
+
+    .value:last-child {
+      border-right: none;
+    }
+
+    .value strong {
+      color: var(--gold);
+      font: 28px Georgia, serif;
+    }
+
+    .value span {
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* PROGRAMMES */
+
+    .programmes {
+      background: #f4f8fd;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .section-heading > p:last-child {
+      margin-top: 20px;
+      color: var(--muted);
+    }
+
+    .programme-grid {
+      margin-top: 50px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .programme-card {
+      position: relative;
+      min-height: 350px;
+      overflow: hidden;
+      padding: 31px;
+      border: 1px solid #e1e9f2;
+      border-radius: 18px 18px 18px 5px;
+      background: white;
+      box-shadow: 0 16px 40px rgba(11, 42, 84, 0.06);
+    }
+
+    .programme-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 5px;
+      background: var(--gold);
+    }
+
+    .programme-card:nth-child(2)::before {
+      background: var(--blue);
+    }
+
+    .programme-card:nth-child(3)::before {
+      background: var(--navy);
+    }
+
+    .card-number {
+      color: #c8d3e1;
+      font: 40px Georgia, serif;
+    }
+
+    .grade {
+      margin-top: 28px;
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .programme-card h3 {
+      margin-top: 6px;
+      color: var(--navy);
+      font-size: 21px;
+    }
+
+    .programme-description {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 2px solid var(--gold);
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* WHY US */
+
+    .why-us {
+      background: var(--navy);
+      color: white;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: center;
+      gap: 80px;
+    }
+
+    .why-us h2 {
+      color: white;
+    }
+
+    .why-us h2 span {
+      color: #ffda78;
+    }
+
+    .why-description {
+      margin-top: 24px;
+      color: #b8c8df;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .feature {
+      min-height: 190px;
+      padding: 27px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 15px 15px 15px 4px;
+      background: rgba(255, 255, 255, 0.065);
+    }
+
+    .feature-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: rgba(242, 184, 59, 0.13);
+      color: #ffda78;
+      font-size: 20px;
+    }
+
+    .feature h3 {
+      margin: 18px 0 8px;
+    }
+
+    .feature p {
+      color: #aec0d8;
+      font-size: 13px;
+    }
+
+    /* ADMISSIONS */
+
+    .admissions {
+      background: var(--cream);
+    }
+
+    .admission-box {
+      padding: 65px;
+      display: grid;
+      grid-template-columns: 1fr 0.78fr;
+      align-items: center;
+      gap: 75px;
+      border: 1px solid #eddebf;
+      border-radius: 28px 28px 28px 7px;
+      background: linear-gradient(135deg, white, #fff7e6);
+      box-shadow: 0 25px 65px rgba(83, 56, 5, 0.08);
+    }
+
+    .admission-description {
+      margin-top: 22px;
+      color: var(--muted);
+    }
+
+    .steps {
+      padding: 30px;
+      border: 1px solid #e9e1d4;
+      border-radius: 18px;
+      background: white;
+    }
+
+    .steps h3 {
+      color: var(--blue);
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .steps ol {
+      margin: 22px 0;
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .steps li {
+      margin-bottom: 15px;
+      padding-left: 7px;
+    }
+
+    .steps strong {
+      display: block;
+      color: var(--navy);
+      font-size: 13px;
+    }
+
+    .button-navy {
+      width: 100%;
+      background: var(--navy);
+      color: white;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding-top: 60px;
+      background: #04162f;
+      color: white;
+    }
+
+    .footer-grid {
+      padding-bottom: 50px;
+      display: grid;
+      grid-template-columns: 1fr 0.7fr;
+      gap: 70px;
+    }
+
+    footer .logo-text strong {
+      color: white;
+    }
+
+    footer .logo-text small {
+      color: #ffda78;
+    }
+
+    .footer-message {
+      margin-top: 18px;
+      color: #91a5c0;
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 35px;
+    }
+
+    .footer-links div {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links strong {
+      color: #ffda78;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .footer-links a {
+      color: #acbdd4;
+      font-size: 12px;
+    }
+
+    .copyright {
+      min-height: 66px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #7890ae;
+      font-size: 10px;
+    }
+
+    .copyright strong {
+      color: #e6c572;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 900px) {
+      nav,
+      .nav-button {
+        display: none;
+      }
+
+      .mobile-menu {
+        display: block;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .why-grid,
+      .admission-box {
+        grid-template-columns: 1fr;
+      }
+
+      .programme-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .values {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+
+      .topbar-content {
+        justify-content: center;
+      }
+
+      .topbar span {
+        display: none;
+      }
+
+      .navbar {
+        min-height: 70px;
+      }
+
+      .hero-grid {
+        min-height: auto;
+        padding: 55px 0 70px;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      .hero-actions,
+      .highlights {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .hero-image {
+        min-height: 360px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .values,
+      .feature-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .admission-box {
+        padding: 30px 21px;
+      }
+
+      .copyright {
+        padding: 20px 0;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-content">
+      <span>★ Enrolment enquiries are welcome</span>
+      <a href="#admissions">Learn how to apply →</a>
+    </div>
+  </div>
+
+  <header>
+    <div class="container navbar">
+
+      <a href="#home" class="logo">
+        <span class="logo-icon">✦</span>
+
+        <span class="logo-text">
+          <strong>SUCCESS</strong>
+          <small>ACADEMY</small>
+        </span>
+      </a>
+
+      <nav>
+        <a href="#about">About</a>
+        <a href="#programmes">Programmes</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#admissions">Admissions</a>
+      </nav>
+
+      <a class="nav-button" href="#admissions">
+        Enquire Now →
+      </a>
+
+      <span class="mobile-menu">☰</span>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+
+        <div>
+          <p class="eyebrow">
+            Learning today. Leading tomorrow.
+          </p>
+
+          <h1>
+            Where every learner can
+            <span>succeed.</span>
+          </h1>
+
+          <p class="hero-description">
+            Success Academy offers a supportive, high-quality learning journey
+            from Grade R to Grade 12—building knowledge, character and
+            confidence for the future.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-gold" href="#programmes">
+              Explore Our Programmes →
+            </a>
+
+            <a class="text-link" href="#about">
+              Discover Our Approach ↓
+            </a>
+          </div>
+
+          <div class="highlights">
+            <span>Grade R–12</span>
+            <span>Learner-centred</span>
+            <span>Future-focused</span>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="floating-card">
+            <small>Complete journey</small>
+            <strong>Grade R → Grade 12</strong>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+
+        <div class="about-grid">
+          <div>
+            <p class="section-label">
+              Welcome to Success Academy
+            </p>
+
+            <h2>
+              A school journey built around
+              <span>possibility.</span>
+            </h2>
+          </div>
+
+          <p class="about-description">
+            We believe education should do more than prepare learners for
+            tests. It should help them think independently, treat others with
+            respect and step confidently into a changing world.
+          </p>
+        </div>
+
+        <div class="values">
+          <div class="value">
+            <strong>01</strong>
+            <span>Academic<br>excellence</span>
+          </div>
+
+          <div class="value">
+            <strong>02</strong>
+            <span>Character<br>development</span>
+          </div>
+
+          <div class="value">
+            <strong>03</strong>
+            <span>Creative<br>confidence</span>
+          </div>
+
+          <div class="value">
+            <strong>04</strong>
+            <span>Future<br>readiness</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="programmes" id="programmes">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="section-label">One school. Every stage.</p>
+
+          <h2>Learning that grows with your child</h2>
+
+          <p>
+            Age-appropriate support and meaningful challenge from the first
+            school day to the final school year.
+          </p>
+        </div>
+
+        <div class="programme-grid">
+
+          <article class="programme-card">
+            <span class="card-number">01</span>
+            <p class="grade">Grade R–3</p>
+            <h3>Foundation Phase</h3>
+
+            <p class="programme-description">
+              A joyful start focused on literacy, numeracy, confidence and
+              positive learning habits.
+            </p>
+          </article>
+
+          <article class="programme-card">
+            <span class="card-number">02</span>
+            <p class="grade">Grade 4–7</p>
+            <h3>Intermediate Phase</h3>
+
+            <p class="programme-description">
+              Strong academic foundations, growing independence and guided
+              discovery across subjects.
+            </p>
+          </article>
+
+          <article class="programme-card">
+            <span class="card-number">03</span>
+            <p class="grade">Grade 8–12</p>
+            <h3>Senior &amp; FET Phase</h3>
+
+            <p class="programme-description">
+              Focused subject learning, career preparation and support for
+              every learner's next step.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="why-us" id="why-us">
+      <div class="container why-grid">
+
+        <div>
+          <p class="section-label" style="color:#ffda78;">
+            The Success Academy difference
+          </p>
+
+          <h2>
+            Strong foundations.<br>
+            <span>Bright futures.</span>
+          </h2>
+
+          <p class="why-description">
+            Our approach connects excellent teaching with the care, discipline
+            and encouragement learners need to thrive.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+
+          <article class="feature">
+            <span class="feature-icon">✎</span>
+            <h3>Purposeful Learning</h3>
+            <p>
+              Clear lessons and strong foundations that help learners
+              understand, apply and grow.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon">●</span>
+            <h3>Individual Support</h3>
+            <p>
+              A caring school culture where every learner is known,
+              encouraged and challenged.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon">✓</span>
+            <h3>Safe Environment</h3>
+            <p>
+              Respect, discipline and wellbeing create the right conditions
+              for meaningful learning.
+            </p>
+          </article>
+
+          <article class="feature">
+            <span class="feature-icon">✦</span>
+            <h3>Future-ready Skills</h3>
+            <p>
+              Communication, creativity, collaboration and digital confidence
+              for life beyond school.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="admissions" id="admissions">
+      <div class="container admission-box">
+
+        <div>
+          <p class="section-label">Admissions</p>
+
+          <h2>
+            Your child’s next chapter starts here.
+          </h2>
+
+          <p class="admission-description">
+            Begin an enrolment enquiry for Grade R through Grade 12. Our school
+            team can guide you through grade placement and application
+            requirements.
+          </p>
+        </div>
+
+        <div class="steps">
+          <h3>A simple way to begin</h3>
+
+          <ol>
+            <li>
+              <strong>Choose a grade</strong>
+              Decide which grade your child needs.
+            </li>
+
+            <li>
+              <strong>Prepare documents</strong>
+              Gather the learner’s latest school records.
+            </li>
+
+            <li>
+              <strong>Contact the school</strong>
+              Speak with the admissions team for guidance.
+            </li>
+          </ol>
+
+          <a class="button button-navy" href="#programmes">
+            Review Grade Programmes →
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+
+      <div>
+        <a href="#home" class="logo">
+          <span
+            class="logo-icon"
+            style="background:#f2b83b; color:#061c3d;">
+            ✦
+          </span>
+
+          <span class="logo-text">
+            <strong>SUCCESS</strong>
+            <small>ACADEMY</small>
+          </span>
+        </a>
+
+        <p class="footer-message">
+          Quality learning from Grade R to Grade 12.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <strong>Explore</strong>
+          <a href="#about">About Us</a>
+          <a href="#programmes">Programmes</a>
+          <a href="#why-us">Why Us</a>
+        </div>
+
+        <div>
+          <strong>Admissions</strong>
+          <a href="#admissions">How to Apply</a>
+          <a href="#programmes">Grade Phases</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="container copyright">
+      <span>
+        &copy; 2026 Success Academy. All rights reserved.
+      </span>
+
+      <strong>
+        Learn • Grow • Succeed
+      </strong>
+    </div>
+  </footer>
+
+</body>
+</html>
